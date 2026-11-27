@@ -1,0 +1,20 @@
+{
+	"name": "blog",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vitepress dev",
+		"build": "vitepress build",
+		"preview": "vitepress preview",
+		"lint": "biome check",
+		"format": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.3",
+		"@fontsource-variable/lexend": "^5.3.0",
+		"@fontsource/maple-mono": "^5.3.0",
+		"@types/node": "^24.19.2",
+		"feed": "^6.0.0",
+		"vitepress": "^1.6.4"
+	}
+}
