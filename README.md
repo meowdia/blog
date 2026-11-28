@@ -8,7 +8,7 @@
 <h4 align="center">Where we write stuff</h4>
 <p align="center">
     <img src="https://img.shields.io/badge/Meowdia-blog-gray.svg?longCache=true&colorB=brightgreen" />
-    <a href="https://discord.gg/fAZDceUauV"><img src="https://img.shields.io/discord/1572686475009462433?logo=discord&logoColor=white&label=Meowdia&color=%235865F2" /></a>
+    <a href="https://discord.meowdia.com/"><img src="https://img.shields.io/discord/1572686475009462433?logo=discord&logoColor=white&label=Meowdia&color=%235865F2" /></a>
     <img src="https://img.shields.io/github/actions/workflow/status/meowdia/blog/deploy.yaml" />
 </p>
 

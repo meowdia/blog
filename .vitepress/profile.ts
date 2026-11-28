@@ -1,7 +1,13 @@
+export const githubUrl = 'https://github.com/meowdia'
+export const discordUrl = 'https://discord.meowdia.com/'
+
 export const profile = {
 	name: 'Meowdia',
-	bio: 'We develop modern open-source media and real-time software.',
-	links: [{ label: 'github', url: 'https://github.com/Meowdia' }],
+	bio: "We're Jo Turk and Júlia Borges Paschoalinoto. We maintain a few open-source media libraries and make video tools. Our video service is coming soon.",
+	links: [
+		{ label: 'GitHub', url: githubUrl },
+		{ label: 'Discord', url: discordUrl },
+	],
 }
 
 export function renderProfile(
