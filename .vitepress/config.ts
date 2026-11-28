@@ -7,7 +7,8 @@ import { renderProfile } from './profile'
 
 const hostname = 'https://meowdia.com'
 const title = 'Meowdia'
-const description = 'Blog'
+const description =
+	'Notes from the Meowdia community on open-source media and real-time software.'
 const license = 'https://creativecommons.org/licenses/by/4.0/'
 const feedPath = '/feed.xml'
 
@@ -70,10 +71,7 @@ export default defineConfig({
 			['meta', { property: 'og:description', content: pageDescription }],
 			['meta', { property: 'og:url', content: url }],
 			['meta', { property: 'og:image', content: imageUrl }],
-			['meta', { property: 'og:image:width', content: '1200' }],
-			['meta', { property: 'og:image:height', content: '630' }],
 			['meta', { property: 'og:image:alt', content: imageAlt ?? '' }],
-			['meta', { name: 'twitter:card', content: 'summary_large_image' }],
 			...(date
 				? ([
 						[
@@ -117,7 +115,9 @@ export default defineConfig({
 					title: frontmatter.title,
 					id: `${hostname}${url}`,
 					link: `${hostname}${url}`,
-					description: excerpt?.replaceAll('&ZeroWidthSpace;', ''),
+					description:
+						frontmatter.description ??
+						excerpt?.replaceAll('&ZeroWidthSpace;', ''),
 					content: html?.replaceAll('&ZeroWidthSpace;', ''),
 					date: new Date(frontmatter.date),
 				})

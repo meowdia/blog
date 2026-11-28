@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="title">
+  <title id="title">Two animation drawings of a white cat chasing a yellow ball</title>
+  <defs>
+    <pattern id="mat" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#c4a8ea" stroke-width="1" opacity=".32"/>
+      <circle cx="12" cy="12" r=".8" fill="#c4a8ea" opacity=".4"/>
+    </pattern>
+    <pattern id="ink" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <circle cx="1" cy="1" r=".6" fill="#54327a" opacity=".23"/>
+    </pattern>
+    <g id="head" stroke-linejoin="round">
+      <path d="M4 29C2 23 2 12 4 5q1-4 4-2l13 10q5-1 10 0L44 5q3-1 3 3l-2 14q5 4 7 8l3 2q1 3-4 5c-5 7-12 10-22 10C15 47 7 41 4 29Z" fill="#fff" stroke="#3a3f48" stroke-width="2"/>
+      <path d="m7 8 10 8-10 5Zm33 3-7 5 8 3Z" fill="#dcd8e6"/>
+      <path d="m20 14 5 5-1-6m4 0 3 5 1-5" fill="#dcd8e6"/>
+      <path d="M34 26q4-4 8 0" fill="none" stroke="#8f97a6" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="39" cy="27" r="2.5" fill="#3a3f48"/>
+      <circle cx="39.7" cy="26.2" r=".8" fill="#fff"/>
+      <path d="m50 31 4 1-2 3q-2 0-2-4Z" fill="#5d6272"/>
+      <path d="M51 35q-1 4-6 3m-20-5-10-2m11 5-9 1" fill="none" stroke="#8f97a6" stroke-width="1.35" stroke-linecap="round"/>
+    </g>
+    <g id="ball">
+      <circle r="11" fill="#f6cf6a" stroke="#3a3f48" stroke-width="2"/>
+      <path d="M-5-8q-5 6-2 11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="480" height="320" fill="#6c429a"/>
+  <rect width="480" height="320" fill="url(#mat)"/>
+
+  <!-- The first drawing, taped down while the cat sizes up the bounce. -->
+  <g transform="rotate(-9 155 116)">
+    <path d="m40 44 237-1-2 162-238 2Z" fill="#47296a"/>
+    <path d="m35 37 237-1-2 162-238 2Z" fill="#f8f7fb" stroke="#3a3f48" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="m48 52 209-1-1 124-210 2Z" fill="#c4a8ea"/>
+    <path d="m48 52 209-1-1 124-210 2Z" fill="url(#ink)"/>
+    <path d="M55 154q66-2 117 0m24 0 42-1" fill="none" stroke="#8d63bd" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="130" cy="153" rx="48" ry="5" fill="#a988d8"/>
+    <path d="M110 146c-16 9-37 5-42-9-4-11 1-21 10-21" fill="none" stroke="#3a3f48" stroke-width="12" stroke-linecap="round"/>
+    <path d="M110 146c-16 9-37 5-42-9-4-11 1-21 10-21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M102 152c-11-3-15-10-12-21 4-15 19-26 35-28 10-1 19 1 26 6 9 7 14 16 15 28l9 1c6 1 7 6 2 8-11 6-58 11-75 6Z" fill="#fff" stroke="#3a3f48" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M107 138q9-9 18-2m6 12 10-1m18-13 2 8" fill="none" stroke="#8f97a6" stroke-width="1.6" stroke-linecap="round"/>
+    <use href="#head" transform="translate(124 75) rotate(4 25 25)"/>
+    <ellipse cx="216" cy="151" rx="12" ry="2.5" fill="#a988d8"/>
+    <use href="#ball" transform="translate(215 77)"/>
+    <path d="m209 93-3 6m11-5-1 4" fill="none" stroke="#6c429a" stroke-width="1.7" stroke-linecap="round"/>
+    <g fill="#dcd8e6">
+      <rect x="56" y="183" width="12" height="3.5" rx="1.75"/>
+      <circle cx="151" cy="184" r="2.5"/>
+    </g>
+    <path d="m83 31 62 1-2 3 2 3-2 3 2 3-63-1 2-3-2-3 2-3Z" fill="#f6cf6a"/>
+  </g>
+
+  <!-- The second sheet catches her in midair. -->
+  <g transform="rotate(7 304 192)">
+    <path d="m179 110 262-1-1 168-262 1Z" fill="#47296a"/>
+    <path d="m174 103 262-1-1 168-262 1Z" fill="#fff" stroke="#3a3f48" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="m188 118 234-1-1 127-234 1Z" fill="#efe6fa"/>
+    <path d="m188 118 234-1-1 127-234 1Z" fill="url(#ink)"/>
+    <ellipse cx="282" cy="227" rx="48" ry="4" fill="#dcd8e6"/>
+    <ellipse cx="390" cy="229" rx="11" ry="2.5" fill="#dcd8e6"/>
+    <path d="M252 185c-21 6-37 0-46-14-4-7-8-12-12-13" fill="none" stroke="#3a3f48" stroke-width="12" stroke-linecap="round"/>
+    <path d="M252 185c-21 6-37 0-46-14-4-7-8-12-12-13" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="#3a3f48" stroke-width="2" stroke-linejoin="round">
+      <path d="M273 187c-8 11-17 23-28 31-4 3-10 3-11 0-2-3 2-6 5-9l14-21Z" fill="#e6e2ee"/>
+      <path d="M279 183q34 5 55-6l17-9q6-4 8 0c2 3-1 6-4 8-22 17-43 27-76 17Z" fill="#e6e2ee"/>
+      <path d="M241 185c4-13 17-24 35-26 17-2 26 0 40-9l15 16c-5 9-15 15-26 21-12 7-25 11-41 11-10 7-22 11-36 12-5 0-8-2-7-5 1-3 5-4 9-6 6-4 9-8 11-14Z" fill="#fff"/>
+    </g>
+    <path d="m269 160 6 6 1-7m4 0 5 5 1-5" fill="#dcd8e6"/>
+    <use href="#head" transform="translate(295 129) rotate(-11 25 25)"/>
+    <path d="M296 178c11-1 19-4 28-10l29-17q7-4 10 0c2 3 0 5-4 8l-26 21c-11 8-22 12-34 12" fill="#fff" stroke="#3a3f48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m354 156 4-2m-1 5 4-3m-113 26 6-5" fill="none" stroke="#8f97a6" stroke-width="1.4" stroke-linecap="round"/>
+    <use href="#ball" transform="translate(389 144) rotate(24)"/>
+    <path d="m371 141-9-1m10-4-6-2m-148 72-10 4m12-12-7 3" fill="none" stroke="#8d63bd" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="#dcd8e6">
+      <rect x="198" y="254" width="13" height="4" rx="2"/>
+      <circle cx="305" cy="256" r="2.7"/>
+      <rect x="399" y="253" width="13" height="4" rx="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(50 277) rotate(-19)" stroke-linejoin="round">
+    <path d="M0 2h104l17 5-17 5H0q-4-4 0-10Z" fill="#47296a" transform="translate(2 3)"/>
+    <path d="M0 0h103l17 5-17 5H0q-4-5 0-10Z" fill="#c4a8ea" stroke="#3a3f48" stroke-width="1.8"/>
+    <path d="M11 1h89v3H11Z" fill="#efe6fa"/>
+    <path d="M102 0l18 5-18 5 2-3-2-2 2-3Z" fill="#f6cf6a"/>
+    <path d="m113 3 7 2-7 2Z" fill="#23272f"/>
+    <path d="M5 0v10m4-10v10" fill="none" stroke="#8d63bd" stroke-width="2"/>
+  </g>
+</svg>
