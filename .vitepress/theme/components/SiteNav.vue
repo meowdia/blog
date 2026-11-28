@@ -1,40 +1,18 @@
+<script setup lang="ts">
+import { discordUrl, githubUrl } from '../../profile'
+</script>
+
 <template>
-	<nav class="site-nav" aria-label="Main">
-		<a class="home" href="/">
-			<img class="avatar" src="/favicon.svg" alt="" width="36" height="36" />
-			<span>Meowdia</span>
+	<nav class="wrap masthead" aria-label="Main">
+		<a class="brand" href="/" aria-label="Meowdia blog home">
+			<img src="/logo.svg" alt="" />
+			<span>.blog</span>
 		</a>
-		<a href="/">← all posts</a>
+		<div class="nav-links">
+			<a href="https://github.com/orgs/meowdia/repositories">Projects</a>
+			<a :href="discordUrl">Community</a>
+			<a href="/feed.xml">RSS</a>
+			<a class="github" :href="githubUrl">GitHub</a>
+		</div>
 	</nav>
 </template>
-
-<style scoped>
-.site-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	align-items: center;
-	gap: 12px;
-	font-size: 0.9375rem;
-	line-height: 1.4;
-}
-
-.site-nav a {
-	padding: 10px 0;
-}
-
-.home {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	min-height: 44px;
-	text-decoration: none;
-	font-weight: 700;
-}
-
-.avatar {
-	width: 36px;
-	height: 36px;
-	object-fit: cover;
-}
-</style>

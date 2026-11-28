@@ -1,50 +1,28 @@
 <script setup lang="ts">
+import type { Post } from '../../../posts/posts.data'
 import { profile } from '../../profile'
-import SiteLinks from './SiteLinks.vue'
+import PeekingCat from './PeekingCat.vue'
+import PostMeta from './PostMeta.vue'
+
+defineProps<{ post?: Post }>()
 </script>
 
 <template>
-	<header class="home-header">
-		<div class="hello">
-			<img src="/logo.svg" alt="Meowdia logo" width="400" height="100" />
-		</div>
-		<p class="intro">
-			{{ profile.bio }}
-		</p>
-		<SiteLinks />
-	</header>
+	<section v-if="post" class="wrap feature">
+		<a class="feature-copy" :href="post.url" aria-labelledby="featured-title">
+			<PostMeta :owner="post.owner" :date="post.date" />
+			<h1 id="featured-title">{{ post.title }}</h1>
+			<p v-if="post.description" class="feature-summary">{{ post.description }}</p>
+			<span class="feature-action">{{ post.external ? 'Read original ↗' : 'Read the post' }}</span>
+		</a>
+		<figure class="feature-cover">
+			<PeekingCat caption="reviews every PR" />
+			<img class="cover" :src="post.image ?? '/art/hello-world.svg'" alt="" />
+			<figcaption v-if="!post.external">{{ post.url.split('/').at(-1) }}.md</figcaption>
+		</figure>
+	</section>
+	<div v-else class="wrap">
+		<h1>Meowdia blog</h1>
+		<p>{{ profile.bio }}</p>
+	</div>
 </template>
-
-<style scoped>
-.home-header {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-	font-size: 1rem;
-	line-height: 1.6;
-}
-
-.hello {
-	display: flex;
-	align-items: flex-start;
-	gap: 4px;
-}
-
-.avatar {
-	width: 80px;
-	height: 80px;
-	object-fit: cover;
-}
-
-h1 {
-	margin: 0;
-	font-size: 1.875rem;
-	line-height: 1.2;
-}
-
-.intro {
-	margin: 0;
-	color: var(--muted);
-}
-
-</style>

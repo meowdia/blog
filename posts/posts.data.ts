@@ -6,7 +6,10 @@ export interface Post {
 	title: string
 	url: string
 	date: string
-	excerpt: string | undefined
+	description?: string
+	image?: string
+	topic?: string
+	owner?: string
 	external?: boolean
 	hideNav?: boolean
 }
@@ -16,24 +19,22 @@ declare const data: Post[]
 export { data }
 
 export default createContentLoader('posts/*.md', {
-	excerpt: true,
 	transform(raw): Post[] {
-		return raw
+		const linked: Post[] = externalPosts
+		const articles = raw
 			.filter(({ frontmatter }) => !frontmatter.draft)
-			.map(({ url, frontmatter, excerpt }) => ({
+			.map<Post>(({ url, frontmatter }) => ({
 				title: frontmatter.title,
 				url,
 				date: frontmatter.date,
-				excerpt,
+				description: frontmatter.description,
+				image: frontmatter.image,
+				topic: frontmatter.topic,
+				owner: frontmatter.owner,
 				hideNav: !!frontmatter.hideNav,
 			}))
-			.concat(
-				externalPosts.map((post) => ({
-					...post,
-					excerpt: undefined,
-					external: true,
-				})),
-			)
+		return articles
+			.concat(linked.map((post) => ({ ...post, external: true })))
 			.sort((a, b) => +new Date(b.date) - +new Date(a.date))
 	},
 })

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="0 0 260 176" aria-hidden="true">
+  <defs>
+    <g id="paw" fill="#ffffff" stroke="#3a3f48" stroke-linecap="round">
+      <rect width="48" height="42" rx="21" stroke-width="2.8"/>
+      <path d="M17 26q2 4 1 8m12-9q2 4 1 8" fill="none" stroke="#b9bdc8" stroke-width="2.3"/>
+    </g>
+    <g id="palm" color="#a988d8">
+      <rect width="48" height="42" rx="21" fill="#ffffff" stroke="#3a3f48" stroke-width="2.8"/>
+      <g id="paw-print" fill="currentColor">
+        <ellipse cx="11" cy="16" rx="4" ry="5" transform="rotate(-24 11 16)"/>
+        <ellipse cx="24" cy="10" rx="4.5" ry="5.5"/>
+        <ellipse cx="37" cy="16" rx="4" ry="5" transform="rotate(24 37 16)"/>
+        <path d="M14 27q4-9 10-9t10 9q3 9-5 6-5-2-10 0-8 3-5-6Z"/>
+      </g>
+    </g>
+  </defs>
+  <svg aria-hidden="true" width="260" height="150">
+    <path id="head" d="M40 180C23 163 20 136 27 113Q28 100 37 85Q25 58 30 32Q32 19 43 21Q64 24 92 47Q128 37 164 47Q190 26 208 22Q219 20 222 32Q227 59 220 85Q236 108 236 135Q237 160 219 180Z" fill="#ffffff" stroke="#3a3f48" stroke-width="2.8" stroke-linejoin="round"/>
+    <g id="ears">
+      <path d="M41 32Q58 36 77 52Q58 57 43 67Q37 49 41 32Zm170 1q-17 5-33 21 18 4 33 14 5-20 0-35Z" fill="#e6e2ee"/>
+      <path d="M107 45q3 13 10 15 1-8-2-16m11-2q0 16 6 19 5-10 4-19m10 2q-3 8-2 14 6-2 11-13" fill="#dcd8e6"/>
+      <path d="m34 102 13 5-15-1m193-3-12 5 14-2" fill="#dcd8e6"/>
+    </g>
+    <g id="eye-rims" fill="none" stroke="#8f97a6" stroke-width="2.7" stroke-linecap="round">
+      <path d="M83 94q5-8 13-8 7 0 12 6m46 0q5-6 12-6 8 0 13 8"/>
+    </g>
+    <g id="eyes" fill="#3a3f48">
+      <path d="M89 93q4-5 12-4 4 9-3 11-7 2-9-7Z"/>
+      <path d="M159 92q5-4 12-2 2 9-5 10-7 1-7-8Z"/>
+      <g fill="#ffffff"><circle cx="94" cy="91" r="1.5"/><circle cx="164" cy="91" r="1.5"/></g>
+    </g>
+    <g id="muzzle">
+      <path d="M124 108q6-4 12 0-1 5-6 6-5-1-6-6Z" fill="#5d6272"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M130 114v2m-14-3q5 11 14 3 9 9 15-4" stroke="#4a4f5c" stroke-width="2.5"/>
+        <path d="m76 112-18-4m19 9-17 1m123-6 18-5m-17 10 17 1" stroke="#8f97a6" stroke-width="1.9"/>
+      </g>
+    </g>
+  </svg>
+  <use href="#paw" x="28" y="128"/>
+  <use href="#paw" x="184" y="128"/>
+</svg>

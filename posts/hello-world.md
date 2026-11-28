@@ -1,7 +1,7 @@
 ---
 title: Hello, world. We're Meowdia.
 date: 2026-11-12
-description: "We're Jo Turk and Júlia Borges Paschoalinoto, the founders of Meowdia. We make open-source video tools together, and our video service is coming soon."
+description: "We're Jo Turk and Júlia Borges Paschoalinoto, We make open-source video tools together, and our video service is coming soon."
 topic: announcement
 owner: meowdia-founders
 author: Meowdia founders

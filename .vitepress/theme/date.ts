@@ -1,9 +1,3 @@
-export function formatDate(
-	date: string,
-	options: Intl.DateTimeFormatOptions,
-): string {
-	return new Date(date).toLocaleDateString('en-US', {
-		...options,
-		timeZone: 'UTC',
-	})
+export function formatDate(date: string): string {
+	return new Date(date).toISOString().slice(0, 10)
 }
