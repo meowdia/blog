@@ -1711,4 +1711,12 @@ The rest is available under [MIT](/licenses/neteq/MIT.txt) or
 Audio from [*Digital Show & Tell*](https://xiph.org/video/vid2.shtml) by Monty Montgomery
 and the Xiph.Org community ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
 
+---
+
+Like most things, this isn't the only way it can be done. As
+[Tim Panton](https://www.linkedin.com/in/timpanton/) pointed out,
+[NetEq's approach](#operations) might not work so well for music (or race
+cars!). At [|pipe|](https://pi.pe/) they do it differently, using ideas
+they inherited from Voxeo's Phono project.
+
 </div>
