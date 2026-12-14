@@ -397,9 +397,10 @@ img {
 /* Page frame and navigation */
 
 .wrap {
+	--gutter: clamp(1rem, 3vw, 1.5rem);
 	max-width: 72.5rem;
 	margin-inline: auto;
-	padding-inline: clamp(1rem, 3vw, 1.5rem);
+	padding-inline: var(--gutter);
 }
 
 .banner {
@@ -868,6 +869,11 @@ article.paper {
 	}
 	.cards {
 		grid-template-columns: 1fr;
+	}
+	.shell > .paper {
+		margin-inline: calc(-1 * var(--gutter));
+		border-radius: 0;
+		box-shadow: none;
 	}
 	.post-nav {
 		flex-wrap: wrap;
