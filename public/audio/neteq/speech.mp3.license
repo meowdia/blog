@@ -1,0 +1,10 @@
+# Digital Show & Tell, written by Christopher (Monty) Montgomery and the Xiph.Org
+# Community, presented by Monty Montgomery. A co-production of Xiph.Org and Red Hat, Inc.
+# Original video and English captions: https://xiph.org/video/vid2.shtml
+# https://downloads.xiph.org/video/Digital_Show_and_Tell-360p.webm
+# Audio from 04:24.14 to 04:32.14, mixed to mono with room noise reduced,
+# gain raised by 2.5 dB, and short fades at the cuts. Encoded as MP3.
+# The audio excerpt and its retimed captions are licensed under CC BY-SA 3.0.
+# https://creativecommons.org/licenses/by-sa/3.0/
+SPDX-FileCopyrightText: 2012-2013 Xiph.Org and Red Hat, Inc.
+SPDX-License-Identifier: CC-BY-SA-3.0

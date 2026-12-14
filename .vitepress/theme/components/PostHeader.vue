@@ -15,8 +15,9 @@ const tags = computed(() => {
 		<PostMeta :topic="frontmatter.topic" :owner="frontmatter.owner" :date="frontmatter.date" />
 		<h1>{{ frontmatter.title }}</h1>
 		<p v-if="frontmatter.author" class="byline">
-			<img src="/favicon.svg" width="36" height="36" alt="" />
-			{{ frontmatter.author }}
+			<img :src="frontmatter.authorAvatar ?? '/favicon.svg'" width="36" height="36" alt="" />
+			<a v-if="frontmatter.authorUrl" :href="frontmatter.authorUrl" rel="author">{{ frontmatter.author }}</a>
+			<template v-else>{{ frontmatter.author }}</template>
 		</p>
 		<p v-if="tags" class="tags">Filed under {{ tags }}</p>
 	</header>

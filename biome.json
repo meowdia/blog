@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/*.md"]
+		"includes": ["**", "!**/*.md", "!!.vitepress/theme/neteq/lib"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -34,6 +34,13 @@
 		}
 	},
 	"overrides": [
+		{
+			"includes": [".vitepress/theme/neteq/demos/**"],
+			"formatter": { "lineWidth": 120 },
+			"javascript": {
+				"formatter": { "quoteStyle": "double", "semicolons": "always" }
+			}
+		},
 		{
 			"includes": ["**/*.vue"],
 			"linter": {
