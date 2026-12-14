@@ -6,6 +6,7 @@ import externalPosts from '../posts/external.json'
 import { renderProfile } from './profile'
 
 const hostname = 'https://meowdia.com'
+const blogOrigin = 'https://blog.meowdia.com'
 const title = 'Meowdia'
 const description =
 	'Notes from the Meowdia community on open-source media and real-time software.'
@@ -59,19 +60,30 @@ export default defineConfig({
 	],
 
 	transformHead({ pageData }) {
-		const { image, imageAlt, date } = pageData.frontmatter
-		if (!image) return
-		const url = `${hostname}/${pageData.relativePath.replace(/(index)?\.md$/, '')}`
-		const imageUrl = `${hostname}${image}`
+		const home = pageData.frontmatter.layout === 'home'
+		const { image, socialImage, imageAlt = '', date } = pageData.frontmatter
+		if (!socialImage && !image) return
+		const url = `${blogOrigin}/${pageData.relativePath.replace(/(index)?\.md$/, '')}`
+		const imageUrl = new URL(socialImage ?? image, blogOrigin).href
+		const previewAlt = socialImage
+			? [pageData.title, imageAlt].filter(Boolean).join(' ')
+			: imageAlt
 		const pageDescription = pageData.description || description
 		return [
-			['meta', { property: 'og:type', content: 'article' }],
+			['meta', { property: 'og:type', content: home ? 'website' : 'article' }],
 			['meta', { property: 'og:site_name', content: title }],
 			['meta', { property: 'og:title', content: pageData.title }],
 			['meta', { property: 'og:description', content: pageDescription }],
 			['meta', { property: 'og:url', content: url }],
 			['meta', { property: 'og:image', content: imageUrl }],
-			['meta', { property: 'og:image:alt', content: imageAlt ?? '' }],
+			...(socialImage
+				? ([
+						['meta', { property: 'og:image:type', content: 'image/png' }],
+						['meta', { property: 'og:image:width', content: '1200' }],
+						['meta', { property: 'og:image:height', content: '600' }],
+					] satisfies HeadConfig[])
+				: []),
+			['meta', { property: 'og:image:alt', content: previewAlt }],
 			...(date
 				? ([
 						[
@@ -84,8 +96,10 @@ export default defineConfig({
 					] satisfies HeadConfig[])
 				: []),
 			['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+			['meta', { name: 'twitter:title', content: pageData.title }],
+			['meta', { name: 'twitter:description', content: pageDescription }],
 			['meta', { name: 'twitter:image', content: imageUrl }],
-			['meta', { name: 'twitter:image:alt', content: imageAlt ?? '' }],
+			['meta', { name: 'twitter:image:alt', content: previewAlt }],
 		]
 	},
 

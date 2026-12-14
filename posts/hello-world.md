@@ -6,7 +6,8 @@ topic: announcement
 owner: meowdia-founders
 author: Meowdia founders
 image: /art/hello-world.svg
-imageAlt: Two drawings on a purple desk show a white cat spotting a yellow ball and leaping after it.
+socialImage: /social/art/hello-world.png
+imageAlt: Two drawings show a white cat spotting a yellow ball and leaping after it.
 ---
 
 ## Who we are
