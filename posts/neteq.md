@@ -321,7 +321,7 @@ a 60 ms buffer, then drag the wait up to 300 ms.
 	<figcaption>Each bar counts packets by how much longer they took than the fastest one. We can cheat and look at the whole call to find the shortest wait that saves every late packet. A live player can't.</figcaption>
 </figure>
 
-At 60 ms we missed 13 packets. At 300 ms we missed zero. Yey, fixed it!
+At 60 ms we missed 13 packets. At 300 ms we missed zero. Yay fixed it!
 
 Now leave it at 300 ms and switch to <a href="#fig-fixed" data-network="clean">**A good network**</a>.
 
