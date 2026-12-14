@@ -8,7 +8,7 @@ authorAvatar: https://avatars.githubusercontent.com/u/7750446?s=96
 owner: jo
 topic: audio
 image: /art/neteq.svg
-socialImage: /social/art/neteq.png
+socialImage: /social/art/neteq-f75766e3.png
 imageAlt: A white kitten in yellow headphones reaches for a late packet above a little purple audio player.
 ---
 
