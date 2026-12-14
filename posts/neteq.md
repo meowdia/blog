@@ -378,12 +378,12 @@ Press **run** and watch how long it takes the dark line to come back down.
 		<span><i style="background:var(--op-expand)"></i>too late even then</span>
 		<span><i class="line" style="border-color:var(--pale)"></i>running total</span>
 	</div>
-	<div class="readout">
-		<span><b data-out="added">…</b>worst this half second</span>
-		<span>counted for <b data-out="weight" style="margin-left:0.32em">…</b>of the histogram</span>
-		<span><b data-out="target">…</b>target</span>
-		<span>set by <b data-out="rule" style="margin-left:0.32em">…</b></span>
-	</div>
+	<dl class="delay-stats">
+		<div><dt>worst in 0.5 s</dt><dd data-out="added">…</dd></div>
+		<div><dt>histogram weight</dt><dd data-out="weight">…</dd></div>
+		<div><dt>target delay</dt><dd data-out="target">…</dd></div>
+		<div><dt>set by</dt><dd data-out="rule">…</dd></div>
+	</dl>
 	<figcaption>Drag along the top chart to see what NetEq knew at that point in the call.</figcaption>
 </figure>
 
