@@ -18,7 +18,7 @@ export default defineConfig({
 	description,
 	lang: 'en',
 	cleanUrls: true,
-	srcExclude: ['notes/**'],
+	srcExclude: ['notes/**', 'stray/**'],
 	lastUpdated: true,
 	sitemap: { hostname },
 	markdown: {
@@ -55,6 +55,14 @@ export default defineConfig({
 				type: 'application/rss+xml',
 				title,
 				href: feedPath,
+			},
+		],
+		[
+			'script',
+			{
+				defer: '',
+				src: 'https://stats.meowdia.dev/script.js',
+				'data-website-id': '15fd410d-5a3c-41b1-900d-c2110c39fe29',
 			},
 		],
 	],
