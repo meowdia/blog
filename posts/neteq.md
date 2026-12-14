@@ -672,7 +672,7 @@ long to play. Which one still sounds like Monty? Switch to
 		<button type="button" id="stretch-time" class="listen">time stretch</button>
 		<span class="note" data-out="length" style="flex:1 1 100%;min-height:1.7em"></span>
 	</div>
-	<div class="plot"><canvas tabindex="0" style="height:112px" role="img" aria-label="The whole sentence, with marks under it wherever a stretch would succeed, and the 30 ms being looked at"></canvas></div>
+	<div class="plot"><canvas tabindex="0" style="height:112px;cursor:ew-resize" role="slider" aria-label="Position in the original sentence" aria-valuemin="0"></canvas></div>
 	<div class="key">
 		<span><i style="background:var(--pale)"></i>the 30 ms shown below</span>
 		<span>a mark means we can stretch here, a faint one means quiet audio</span>
@@ -685,7 +685,7 @@ long to play. Which one still sounds like Monty? Switch to
 		<span><b data-out="alike">…</b>correlation</span>
 		<span><b data-out="share">…</b>stretchable</span>
 	</div>
-	<figcaption>Drag along the sentence or use the arrow keys to inspect 30 ms. Each button plays the whole clip.</figcaption>
+	<figcaption>Click, drag or use the arrow keys to jump around as you listen. Pause and hover to inspect 30 ms without losing your place.</figcaption>
 </figure>
 
 </div>
@@ -693,7 +693,7 @@ long to play. Which one still sounds like Monty? Switch to
 I exaggerated this a lot by doing it everywhere I could. On a call we
 usually leave at least 50 ms between edits.
 
-Drag across the sentence. On a vowel the two highlighted parts look almost
+Move across the waveform. On a vowel the two highlighted parts look almost
 identical. On an “s” they probably don't, so we'd rather leave that part
 alone. The *correlation* is how similar they are. 1 is a perfect match.
 

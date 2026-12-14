@@ -25,13 +25,14 @@ export interface Phrase {
 }
 export interface PlaybackHandle {
 	stop(): void;
+	seek(ms: number): void;
 	mix(values: number[]): void;
 }
 interface PlaybackOptions {
 	fromMs?: number;
 	playbackRate?: number;
 	onTime?: (ms: number) => void;
-	onEnd?: () => void;
+	onEnd?: (ms: number) => void;
 	gains?: number[];
 }
 export type CanvasFrame = ReturnType<typeof fit>;
@@ -506,21 +507,26 @@ export function play(
 ): PlaybackHandle {
 	stopAll();
 	const ctx = audio();
-	const startAt = ctx.currentTime + 0.04;
+	let startAt = ctx.currentTime + 0.04;
 	let live = true;
-	const nodes = tracks.map((samples, i) => {
-		const buffer = ctx.createBuffer(1, Math.max(1, samples.length), RATE);
-		buffer.getChannelData(0).set(samples);
+	const duration = (Math.max(...tracks.map((s) => s.length)) / RATE) * 1000;
+	const position = () => fromMs + Math.max(0, ctx.currentTime - startAt) * playbackRate * 1000;
+	const start = (buffer: AudioBuffer, gain: GainNode) => {
 		const source = ctx.createBufferSource();
 		source.buffer = buffer;
 		source.playbackRate.value = playbackRate;
+		source.connect(gain);
+		source.start(startAt, fromMs / 1000);
+		return source;
+	};
+	const nodes = tracks.map((samples, i) => {
+		const buffer = ctx.createBuffer(1, Math.max(1, samples.length), RATE);
+		buffer.getChannelData(0).set(samples);
 		const gain = ctx.createGain();
 		gain.gain.value = gains ? gains[i] : 1;
-		source.connect(gain).connect(ctx.destination);
-		source.start(startAt, fromMs / 1000);
-		return { source, gain };
+		gain.connect(ctx.destination);
+		return { buffer, gain, source: start(buffer, gain) };
 	});
-	const longest = Math.max(...tracks.map((s) => s.length)) / RATE;
 	const handle: PlaybackHandle = {
 		stop() {
 			if (!live) {
@@ -534,7 +540,16 @@ export function play(
 			if (current === handle) {
 				current = undefined;
 			}
-			onEnd?.();
+			onEnd?.(Math.min(position(), duration));
+		},
+		seek(ms) {
+			if (!live) return;
+			fromMs = Math.max(0, Math.min(ms, duration));
+			startAt = ctx.currentTime;
+			for (const node of nodes) {
+				node.source.stop();
+				node.source = start(node.buffer, node.gain);
+			}
 		},
 		mix(values) {
 			nodes.forEach(({ gain }, i) => {
@@ -546,12 +561,12 @@ export function play(
 		if (!live) {
 			return;
 		}
-		const ms = (ctx.currentTime - startAt) * playbackRate * 1000 + fromMs;
-		if (ms / 1000 >= longest) {
+		const ms = position();
+		if (ms >= duration) {
 			handle.stop();
 			return;
 		}
-		onTime?.(Math.max(fromMs, ms));
+		onTime?.(ms);
 		requestAnimationFrame(frame);
 	};
 	requestAnimationFrame(frame);
@@ -644,10 +659,10 @@ export function playButton(button: HTMLButtonElement, get: () => PlaybackOptions
 		button.textContent = "stop";
 		handle = play(tracks, {
 			...options,
-			onEnd() {
+			onEnd(ms) {
 				handle = undefined;
 				button.textContent = label;
-				onEnd?.();
+				onEnd?.(ms);
 			},
 		});
 	});

@@ -22,7 +22,9 @@ import {
 	hover,
 	ms,
 	opColor,
+	type PlaybackHandle,
 	painter,
+	play,
 	playButton,
 	reserve,
 	seconds,
@@ -183,18 +185,21 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 	const pcm = Int16Array.from(source, (v) => Math.max(-32768, Math.min(32767, Math.round(v * 32767))));
 	const total = (source.length / RATE) * 1000;
 	const [overview, detail] = $$("canvas", root);
-	const overviewCursor = cursor($(".plot", root));
 	reserve($("[data-out=verdict]", root), [
 		"Correlation 0.93, over the 0.90 bar, so NetEq played one period twice.",
 		"Quiet enough to count as background, so NetEq played one period twice without checking the match.",
 	]);
 	let kind: StretchKind = "accelerate";
 	let start = 0;
+	let position = 0;
+	let playback: PlaybackHandle | undefined;
+	let active: HTMLButtonElement | undefined;
+	let dragging = false;
 	let found: ReturnType<typeof stretch>;
 	const maps: Partial<Record<StretchKind, ReturnType<typeof stretch>["returnCode"][]>> = {};
 	const map = () => {
 		const mode = kind;
-		maps[mode] ??= Array.from({ length: Math.floor((source.length - WINDOW) / TICK_SAMPLES) }, (_, t) => {
+		maps[mode] ??= Array.from({ length: Math.floor((source.length - WINDOW) / TICK_SAMPLES) + 1 }, (_, t) => {
 			const r = stretch(mode, pcm.subarray(t * TICK_SAMPLES, t * TICK_SAMPLES + WINDOW));
 			return r.returnCode;
 		});
@@ -218,35 +223,49 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 		g.fillRect(Math.round(x), 0, Math.max(2, (WINDOW_MS / total) * w), height + 14);
 		timeAxis(g, 0, hh - 18, w, 0, total);
 	});
-	const choose = (fraction: number) => {
-		start = Math.max(0, Math.min(total - WINDOW_MS, Math.round((fraction * total - WINDOW_MS / 2) / 5) * 5));
+	const inspect = (time: number) => {
+		const next = Math.max(0, Math.min(total - WINDOW_MS, time));
+		if (next === start) return;
+		start = next;
 		update();
 	};
+	const seek = (time: number) => {
+		inspect(time);
+		position = start;
+		playback?.seek(active === stretchedButton ? comparison.toOutput(position) : position);
+	};
 	overview.addEventListener("pointerdown", (event) => {
+		if (!event.isPrimary || event.button !== 0) return;
 		overview.setPointerCapture(event.pointerId);
-		choose(event.offsetX / overview.clientWidth);
+		dragging = true;
 	});
-	overview.addEventListener("pointermove", (event) => {
-		if (event.buttons & 1) {
-			choose(event.offsetX / overview.clientWidth);
-		}
+	overview.addEventListener("lostpointercapture", () => {
+		dragging = false;
 	});
 	overview.addEventListener("keydown", (event) => {
-		if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-			start = Math.max(0, Math.min(total - WINDOW_MS, start + (event.key === "ArrowLeft" ? -5 : 5)));
-			update();
-			event.preventDefault();
-		}
+		const step = playback ? 500 : 5;
+		if (event.key === "ArrowLeft") seek(start - step);
+		else if (event.key === "ArrowRight") seek(start + step);
+		else if (event.key === "Home") seek(0);
+		else if (event.key === "End") seek(total);
+		else if (event.key === " ") {
+			if (!event.repeat) toggle(active ?? buttons[0]);
+		} else return;
+		event.preventDefault();
 	});
 	hover(overview, (fx) => {
-		const t = Math.min(map().length - 1, Math.floor((fx * total) / TICK_MS));
+		const time = Math.max(0, Math.min(total, fx * total));
+		const windowStart = Math.round((time - WINDOW_MS / 2) / 5) * 5;
+		if (dragging) seek(windowStart);
+		else if (!playback) inspect(windowStart);
+		if (playback) return tipLine(seconds(time), "click or drag to seek");
 		const words = {
 			success: "would stretch here",
 			successLowEnergy: "quiet enough to stretch without a pitch match",
 			noStretch: "would leave this alone",
 			error: "",
 		};
-		return [tipLine(seconds(t * TICK_MS), words[map()[t]]), h("div", {}, "click or drag to look closer")];
+		return tipLine(seconds(start), words[found.returnCode]);
 	});
 
 	const paintDetail = painter(detail, ({ g, w, h: hh }) => {
@@ -312,12 +331,8 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 			g.textAlign = "right";
 			halo(g, kind === "accelerate" ? `${change} shorter` : `${change} longer`, w - 2, y, token("pale"));
 		}
-	});
-
-	const update = () => {
-		const from = Math.round((start * RATE) / 1000);
-		found = stretch(kind, pcm.subarray(from, from + WINDOW));
-		if (!("period" in found)) return;
+		overview.setAttribute("aria-valuenow", String(start / 1000));
+		overview.setAttribute("aria-valuetext", seconds(start));
 		const periodMs = (found.period / RATE) * 1000;
 		const verdict = $("[data-out=verdict]", root);
 		const verb = kind === "accelerate" ? "cut one period" : "played one period twice";
@@ -331,9 +346,11 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 		$("[data-out=period]", root).textContent = `${periodMs.toFixed(1)} ms`;
 		$("[data-out=pitch]", root).textContent = found.activeSpeech ? `${Math.round(1000 / periodMs)} Hz` : "none";
 		$("[data-out=alike]", root).textContent = found.activeSpeech ? found.alike.toFixed(2) : "not checked";
-		const codes = map();
-		const ok = codes.filter((c) => c === "success" || c === "successLowEnergy").length;
-		$("[data-out=share]", root).textContent = `${Math.round((ok / codes.length) * 100)}%`;
+	});
+
+	const update = () => {
+		const from = Math.round((start * RATE) / 1000);
+		found = stretch(kind, pcm.subarray(from, from + WINDOW));
 		paintOverview();
 		paintDetail();
 	};
@@ -348,19 +365,36 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 			length += output.length;
 		}
 		const out = new Float32Array(length);
+		const offsets = [0];
 		let at = 0;
 		for (const piece of pieces) {
 			for (let i = 0; i < piece.length; i++) {
 				out[at + i] = piece[i] / 32768;
 			}
 			at += piece.length;
+			offsets.push((at / RATE) * 1000);
 		}
 		out.set(source.subarray(pcm.length - tail), at);
-		const duration = seconds((length / RATE) * 1000);
+		const durationMs = (length / RATE) * 1000;
 		const playbackRate = source.length / length;
 		$("[data-out=length]", root).textContent =
-			`Original ${seconds(total)} · Both edits ${duration} (${playbackRate.toFixed(2)}×)`;
-		return { out, playbackRate };
+			`Original ${seconds(total)} · Both edits ${seconds(durationMs)} (${playbackRate.toFixed(2)}×)`;
+		const codes = map();
+		const ok = codes.filter((c) => c === "success" || c === "successLowEnergy").length;
+		$("[data-out=share]", root).textContent = `${Math.round((ok / codes.length) * 100)}%`;
+		const toOutput = (time: number) => {
+			const i = Math.floor(time / WINDOW_MS);
+			const offset = time - i * WINDOW_MS;
+			const span = i + 1 < offsets.length ? offsets[i + 1] - offsets[i] : WINDOW_MS;
+			return offsets[i] + (offset * span) / WINDOW_MS;
+		};
+		const toInput = (time: number) => {
+			const end = offsets.findIndex((offset) => offset > time);
+			if (end === -1) return total - (durationMs - time);
+			const from = offsets[end - 1];
+			return (end - 1 + (time - from) / (offsets[end] - from)) * WINDOW_MS;
+		};
+		return { out, playbackRate, toOutput, toInput };
 	};
 	let comparison = prepareComparison();
 	for (const button of $$("[data-kind]", root)) {
@@ -377,16 +411,49 @@ export function stretching(root: HTMLElement, source: Float32Array) {
 		});
 	}
 
-	const [originalButton, speedButton, stretchedButton] = $$<HTMLButtonElement>("button.listen", root);
-	const original = (playbackRate = 1) => ({
-		tracks: [source],
-		playbackRate,
-		onTime: (now: number) => overviewCursor.at(now / total),
-		onEnd: () => overviewCursor.at(undefined),
-	});
-	playButton(originalButton, () => original());
-	playButton(speedButton, () => original(comparison.playbackRate));
-	playButton(stretchedButton, () => ({ tracks: [comparison.out] }));
+	const buttons = $$<HTMLButtonElement>("button.listen", root);
+	const [, speedButton, stretchedButton] = buttons;
+	const labels = buttons.map((button) => button.textContent);
+	const showControls = () => {
+		buttons.forEach((button, i) => {
+			const action = button === active ? (playback ? "pause" : "resume") : "play";
+			button.textContent = button === active ? action : labels[i];
+			button.setAttribute("aria-label", `${action} ${labels[i]}`);
+		});
+	};
+	const toggle = (button: HTMLButtonElement) => {
+		const pause = playback && active === button;
+		playback?.stop();
+		if (pause) return;
+		active = button;
+		const stretched = button === stretchedButton;
+		const track = stretched ? comparison.out : source;
+		const inputTime = (now: number) => (stretched ? comparison.toInput(now) : now);
+		playback = play([track], {
+			fromMs: stretched ? comparison.toOutput(position) : position,
+			playbackRate: button === speedButton ? comparison.playbackRate : 1,
+			onTime(now) {
+				if (!dragging) inspect(Math.floor(inputTime(now) / WINDOW_MS) * WINDOW_MS);
+			},
+			onEnd(now) {
+				playback = undefined;
+				if (now >= (track.length / RATE) * 1000) {
+					active = undefined;
+					position = 0;
+				} else {
+					position = inputTime(now);
+				}
+				showControls();
+			},
+		});
+		showControls();
+	};
+	for (const button of buttons) {
+		steady(button, ["pause", "resume"]);
+		button.addEventListener("click", () => toggle(button));
+	}
+	showControls();
+	overview.setAttribute("aria-valuemax", String((total - WINDOW_MS) / 1000));
 
 	for (const link of $$<HTMLAnchorElement>('a[href^="#stretch-"]', root)) {
 		const button = $<HTMLButtonElement>(link.hash, root);
